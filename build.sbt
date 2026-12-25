@@ -1,8 +1,6 @@
 import IdeSettings.packagePrefix
 import sbtunidoc.ScalaUnidocPlugin
 
-// What is published about this library, to Maven Central.
-
 ThisBuild / description := "A reusable template for Scala libraries."
 
 ThisBuild / homepage :=
@@ -23,8 +21,6 @@ ThisBuild / developers := List(Developer(
   email = "alecdorrington@gmail.com",
   url = uri("https://github.com/SgtSwagrid"),
 ))
-
-// How this library is built.
 
 ThisBuild / scalaVersion := "3.9.0"
 
