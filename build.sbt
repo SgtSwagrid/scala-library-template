@@ -1,7 +1,4 @@
 import IdeSettings.packagePrefix
-import sbt._
-import sbt.Keys._
-import sbtunidoc.BaseUnidocPlugin.autoImport.*
 import sbtunidoc.ScalaUnidocPlugin
 
 ThisBuild / scalaVersion := "3.9.0"
