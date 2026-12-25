@@ -19,6 +19,10 @@ lazy val `scala-library-template` = project
     // Workaround for an sbt 2.0.x classloader bug where in-process test runs
     // can't see Test-scoped dependencies (NoClassDefFoundError: munit/FunSuite).
     Test / fork := true,
-    ScalaUnidoc / unidoc / scalacOptions ++=
-      Seq("-project", "Scala Library Template"),
+    // sbt already names the project to Scaladoc, after its artifact, so that
+    // name is replaced: an option given twice is warned of.
+    ScalaUnidoc / unidoc / scalacOptions ~= { options =>
+      val (before, after) = options.span(_ != "-project")
+      before ++ Seq("-project", "Scala Library Template") ++ after.drop(2)
+    },
   )
