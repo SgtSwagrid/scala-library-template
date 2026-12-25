@@ -22,12 +22,12 @@
 Click '[**Use this template**](https://github.com/new?template_name=scala-library-template&template_owner=SgtSwagrid)' on GitHub, and follow the instructions to create a new repository for your library.
 All files herein will be copied as-is.
 
-### 2. Configure [build.sbt](build.sbt) and [release.sbt](release.sbt)
+### 2. Configure [build.sbt](build.sbt)
 
 Replace every placeholder with real values for your project.
 The sbt settings necessary for publishing are defined by `sbt-ci-release` and are documented [here](https://github.com/sbt/sbt-ci-release?tab=readme-ov-file#sbt).
 
-#### Settings to update in `release.sbt`:
+#### Settings to update for publishing:
 
 | Name | Purpose | Example |
 | ---- | ------- | ------- |
@@ -40,7 +40,7 @@ The sbt settings necessary for publishing are defined by `sbt-ci-release` and ar
 | `licenses` | The license under which your library is released. Update [`LICENSE.md`](LICENSE.md) to match. | [`MIT`](https://opensource.org/license/mit) |
 | `developers` | The individual developers who contribute to your library. | `SgtSwagrid` |
 
-#### Settings to update in `build.sbt`:
+#### Settings to update for building:
 
 | Name | Purpose | Example |
 | ---- | ------- | ------- |
@@ -54,17 +54,11 @@ Each subproject listed in `build.sbt` is published as a separate artefact on Mav
 which is useful if you want a modular design whereby downstream users need not include all facets of your library.
 Typically in this case you'll introduce one top-level subdirectory for each subproject.
 
-#### A note on sbt settings
-
-Settings are read from every `.sbt` file in the project root.
-It doesn't matter what they are called, other than that sbt simply concatenates their contents in alphabetical order of their names.
-A division between build information and publishing information is introduced for convenience.
-
 ### 3. Set up your Maven Central account
 
 1. Create an account on [Maven Central](https://central.sonatype.com) to enable publishing, if you don't already have one.
 2. [Register](https://central.sonatype.com/publishing/namespaces) your namespace (e.g. `org.nohungrydogs`).
-   This should match the `organization` setting in `release.sbt`.
+   This should match the `organization` setting in `build.sbt`.
 3. [Generate](https://central.sonatype.com/usertoken) a user token.
    This will give you a username and password, which you can add as repository secrets (see [step 5](#5-add-repository-secrets)).
 
@@ -119,7 +113,7 @@ In particular, and contra [LICENSE.md](LICENSE.md), you may remove the license t
 
 ## 🤝 Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) is also part of the template, and does not _necessarily_ apply to contributions to the template itself.
+[CONTRIBUTING.md](.github/CONTRIBUTING.md) is also part of the template, and does not _necessarily_ apply to contributions to the template itself.
 The most important thing to know is that many of the configuration files are automatically synced from [Scala Library Config](https://github.com/SgtSwagrid/scala-library-config), and should be updated there rather than here.
 
 ## 👁️ See also
